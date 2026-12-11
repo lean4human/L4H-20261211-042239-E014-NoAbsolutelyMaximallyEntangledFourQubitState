@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero amplitudes and global phases are allowed. The zero vector fails the unit norm condition.",
+      "clause": "unit-ket",
+      "conclusion": "The negated existence claim concerns a single normalized pure ket.",
+      "definitions": "The four binary coordinates give sixteen complex amplitudes. Complex squared moduli sum to the squared norm.",
+      "dependencies": "Finite complex coordinates and squared modulus suffice to express the normalization requirement.",
+      "hypotheses": "The norm squared is one, exactly the unit-ket assumption for the trace-one projector.",
+      "nonvacuity": "The basis ket for four zero bits is normalized, so the domain of kets is inhabited.",
+      "quantifiers": "The quantified vector ranges over every pure four-qubit ket in the labelled computational basis.",
+      "scope_and_credit": "Higuchi and Sudbery use general binary-indexed amplitudes in the proof of Theorem One. The symmetry restriction in footnote one concerns cited work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each pair has distinct labels. Reversing its internal order would only permute its basis.",
+      "clause": "six-labelled-pairs",
+      "conclusion": "The flattenings and their two contractions cover exactly the six unordered pairs in the manuscript.",
+      "definitions": "The tables pair AB with CD, AC with BD, and AD with BC. They use binary order inside each pair.",
+      "dependencies": "The basis index assigns weights eight, four, two and one to the bits for A, B, C and D respectively.",
+      "hypotheses": "All entries of each table refer to the same sixteen amplitudes of the original ket.",
+      "nonvacuity": "The three partitions are distinct. Each table contains all sixteen basis coordinates once.",
+      "quantifiers": "Every cut index is used, and both retained sides of every cut appear in the two matrix conditions.",
+      "scope_and_credit": "The three flattenings agree with Theorem One. Page two explains that complementary reductions come in pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each contraction ranges over all four complement values and includes all diagonal and distinct-index entries.",
+      "clause": "complementary-partial-traces",
+      "conclusion": "The two contractions give the two reduced density matrices used in the uniformity tests.",
+      "definitions": "The first sum contracts the column pair while the second contracts the row pair. Both conjugate the second amplitude.",
+      "dependencies": "Finite summation of the rank-one projector entries is the required partial trace. The target does not rely on a spectral equivalence.",
+      "hypotheses": "Both sums use the same normalized ket to form the rank-one operator before tracing its complement.",
+      "nonvacuity": "A product basis ket has valid trace-one reductions with a unit diagonal entry, illustrating the difference between a reduction and a maximally mixed reduction.",
+      "quantifiers": "For all cuts and for every choice of the two free indices, both complementary matrix entries are constrained.",
+      "scope_and_credit": "Equation One Point Seven on page three defines this partial trace over the complementary pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem concerns all six reductions simultaneously. Page two exhibits a state with four maximally mixed reductions.",
+      "clause": "nonexistence-and-identity-scalar",
+      "conclusion": "The target states the negative answer to the existence question. A Lean proof establishes that same direction.",
+      "definitions": "The scaled four-dimensional identity has diagonal entries of one quarter and off-diagonal entries of zero.",
+      "dependencies": "Only the dimension and trace-one normalization determine the scalar. The target requires no entropy optimization.",
+      "hypotheses": "The trace of a partial trace is one for a normalized pure ket. This fixes the scalar multiple of the identity at one quarter.",
+      "nonvacuity": "The four-reduction example shows that several of the maximal-mixing constraints can hold jointly.",
+      "quantifiers": "The outer negation covers the existence of one ket satisfying normalization and all six sets of entries simultaneously.",
+      "scope_and_credit": "Higuchi and Sudbery posed the existence question in Section One and proved its negative answer in Theorem One on pages three and four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09b9b560dbc2009ca9a703a93637bf1f86afa987a0ce85796443ddaac73ea0ca",
+  "repository": "lean4human/L4H-20261211-042239-E014-NoAbsolutelyMaximallyEntangledFourQubitState",
+  "reviewer_operation": "site-review-oGQumOuL8UdsI1kBT60Iu_o6RfbkH82w8fKCjiRIph0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on page three asks whether a single pure four-qubit state has six maximally mixed pair reductions, and Theorem One gives the negative answer. The manuscript and target cover all unit kets, both partial traces of every balanced cut and the unique trace-one scalar multiple of the identity. The distinct average-entropy optimization in Section Three lies outside this theorem.",
+  "source_digest": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75",
+  "target_id": "proposition"
+}

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,B,C,D$ be four labelled qubits and let $\\lvert\\psi\\rangle$ range over all unit vectors in $(\\mathbb C^2)^{\\otimes 4}$.",
+      "id": "unit-ket",
+      "lean_fragment": "¬ ∃ z : Fin 16 → ℂ,\n    (∑ i, Complex.normSq (z i)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair $XY$ among $AB,AC,AD,BC,BD,CD$, let $ZW$ denote its complementary pair",
+      "id": "six-labelled-pairs",
+      "lean_fragment": "  let cutIndex : Fin 3 → Matrix (Fin 4) (Fin 4) (Fin 16) :=\n    fun cut =>\n      ![!![0, 1, 2, 3; 4, 5, 6, 7; 8, 9, 10, 11; 12, 13, 14, 15],\n        !![0, 1, 4, 5; 2, 3, 6, 7; 8, 9, 12, 13; 10, 11, 14, 15],\n        !![0, 2, 4, 6; 1, 3, 5, 7; 8, 10, 12, 14; 9, 11, 13, 15]] cut",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define the reduced density matrix by\n\n$$\n\\rho_{XY}=\\operatorname{Tr}_{ZW}\\!\\bigl(\\lvert\\psi\\rangle\\langle\\psi\\rvert\\bigr).\n$$",
+      "id": "complementary-partial-traces",
+      "lean_fragment": "    ∀ (cut : Fin 3) (r s : Fin 4),\n      ((∑ b : Fin 4, z (cutIndex cut r b) * star (z (cutIndex cut s b))) =\n        if r = s then (1 : ℂ) / 4 else 0) ∧\n      ((∑ b : Fin 4, z (cutIndex cut b r) * star (z (cutIndex cut b s))) =\n        if r = s then (1 : ℂ) / 4 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No normalized pure state of four qubits has all six two-qubit reduced density matrices equal to $I_4/4$.",
+      "id": "nonexistence-and-identity-scalar",
+      "lean_fragment": "  ¬ ∃ z : Fin 16 → ℂ,\n    (∑ i, Complex.normSq (z i)) = 1 ∧\n    ∀ (cut : Fin 3) (r s : Fin 4),\n      ((∑ b : Fin 4, z (cutIndex cut r b) * star (z (cutIndex cut s b))) =\n        if r = s then (1 : ℂ) / 4 else 0) ∧\n      ((∑ b : Fin 4, z (cutIndex cut b r) * star (z (cutIndex cut b s))) =\n        if r = s then (1 : ℂ) / 4 else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bd4f5ec3bea836645d250a5ab2c98d5640a39a5f",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the state by sixteen complex amplitudes and checks both partial traces in each balanced division. It states that no normalized four-qubit pure state satisfies all six conditions.",
+      "credit": "A. Higuchi and A. Sudbery posed the existence question in the introduction and proved the negative answer in Theorem One of the same paper in 2000.",
+      "motivation": "Some pure four-qubit states have four maximally mixed two-qubit reductions. The authors ask whether one pure state can make all six reductions maximally mixed at once.",
+      "statement": "No normalized pure state of four qubits has all six two-qubit reduced density matrices equal to $I_4/4$.",
+      "title": "Nonexistence of an absolutely maximally entangled state of four qubits"
+    },
+    "zh": {
+      "contribution": "本题用十六个复数振幅表示四量子比特纯态，并对每种二对二划分取两侧的偏迹，断言不存在同时满足六个最大混合条件的归一化纯态。",
+      "credit": "A. Higuchi 和 A. Sudbery 于二〇〇〇年在论文引言提出这项存在性问题，并在同一篇论文第二节的定理一给出否定答案。",
+      "motivation": "有些四量子比特纯态的四个双比特约化态达到最大混合。作者询问同一个纯态能否使全部六个双比特约化态同时达到最大混合。",
+      "statement": "不存在归一化的四量子比特纯态，使六个双比特约化密度矩阵都等于 $I_4/4$。",
+      "title": "四量子比特绝对最大纠缠态的不存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042239-E014-NoAbsolutelyMaximallyEntangledFourQubitState",
+  "review_scope": {
+    "boundary_cases": "The theorem includes unit kets with zero amplitudes and arbitrary global phase. The zero vector and other local dimensions are outside the stated scope.",
+    "correspondence": {
+      "conclusion": "There is no such ket with all six reduced matrices equal to the four-dimensional identity scaled by one quarter.",
+      "correspondence": "Three flattenings and two partial traces per flattening list each pair once. The norm, conjugations and prescribed entries match the source theorem.",
+      "definitions": "The reduction is the partial trace of the pure-state projector. Each finite sum contracts the computational-basis indices for the complementary pair.",
+      "hypotheses": "There are four labelled parties with two-dimensional complex state spaces. The common ket is pure and normalized and has no imposed symmetry.",
+      "reviewer": "site-review-oGQumOuL8UdsI1kBT60Iu_o6RfbkH82w8fKCjiRIph0",
+      "scope": "The target captures the existence question answered by Theorem One. Section Three poses a separate sharp average-entropy optimization.",
+      "source_statement": "Section One asks whether all six two-qubit reductions of one pure four-qubit state can be maximally mixed. Theorem One in Section Two proves nonexistence."
+    },
+    "dependencies": "The target uses finite complex coordinates, conjugation and finite sums. The source defines the partial trace in Equation One Point Seven and states the answer in Theorem One.",
+    "domains": "The ket belongs to the fourth tensor power of a complex two-dimensional space. Each reduced matrix acts on a four-dimensional two-qubit space.",
+    "nonvacuity": "Unit kets exist. The paper gives a pure state with four maximally mixed pair reductions on page two.",
+    "preparer": "site-publication-bd4f5ec3bea836645d250a5ab2c98d5640a39a5f",
+    "reviewer": "site-review-oGQumOuL8UdsI1kBT60Iu_o6RfbkH82w8fKCjiRIph0",
+    "source_sha256": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75",
+    "target_digest": "d2989cd2a61efc34f9ee851baee4f3160a615f60f0c9086f2e25669df6e2787f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Higuchi",
+      "A. Sudbery"
+    ],
+    "locator": "Section one, page three, asks the existence question after equation 1.7. Section two answers it in Theorem 1 and proves the theorem on pages three and four.",
+    "path": "README.md",
+    "prior_credit": "A. Higuchi and A. Sudbery pose the existence question in the introduction and prove nonexistence in Theorem 1 of the same paper.",
+    "revision": "bd4f5ec3bea836645d250a5ab2c98d5640a39a5f",
+    "sha256": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75"
+  },
+  "source_digest": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75",
+  "sources": {
+    "README.md": {
+      "sha256": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let cutIndex : Fin 3 → Matrix (Fin 4) (Fin 4) (Fin 16) :=\n    fun cut =>\n      ![!![0, 1, 2, 3; 4, 5, 6, 7; 8, 9, 10, 11; 12, 13, 14, 15],\n        !![0, 1, 4, 5; 2, 3, 6, 7; 8, 9, 12, 13; 10, 11, 14, 15],\n        !![0, 2, 4, 6; 1, 3, 5, 7; 8, 10, 12, 14; 9, 11, 13, 15]] cut\n  ¬ ∃ z : Fin 16 → ℂ,\n    (∑ i, Complex.normSq (z i)) = 1 ∧\n    ∀ (cut : Fin 3) (r s : Fin 4),\n      ((∑ b : Fin 4, z (cutIndex cut r b) * star (z (cutIndex cut s b))) =\n        if r = s then (1 : ℂ) / 4 else 0) ∧\n      ((∑ b : Fin 4, z (cutIndex cut b r) * star (z (cutIndex cut b s))) =\n        if r = s then (1 : ℂ) / 4 else 0)\n",
+    "state": "preparing",
+    "target_digest": "d2989cd2a61efc34f9ee851baee4f3160a615f60f0c9086f2e25669df6e2787f"
+  },
+  "target_id": "proposition"
+}
