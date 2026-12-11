@@ -24,6 +24,30 @@
           "value": "四个量子比特无法在三种二对二划分下同时达到最大双体纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The theorem includes unit kets with zero amplitudes and arbitrary global phase. The zero vector and other local dimensions are outside the stated scope.",
+        "correspondence": {
+          "conclusion": "There is no such ket with all six reduced matrices equal to the four-dimensional identity scaled by one quarter.",
+          "correspondence": "Three flattenings and two partial traces per flattening list each pair once. The norm, conjugations and prescribed entries match the source theorem.",
+          "definitions": "The reduction is the partial trace of the pure-state projector. Each finite sum contracts the computational-basis indices for the complementary pair.",
+          "hypotheses": "There are four labelled parties with two-dimensional complex state spaces. The common ket is pure and normalized and has no imposed symmetry.",
+          "reviewer": "site-review-oGQumOuL8UdsI1kBT60Iu_o6RfbkH82w8fKCjiRIph0",
+          "scope": "The target captures the existence question answered by Theorem One. Section Three poses a separate sharp average-entropy optimization.",
+          "source_statement": "Section One asks whether all six two-qubit reductions of one pure four-qubit state can be maximally mixed. Theorem One in Section Two proves nonexistence."
+        },
+        "dependencies": "The target uses finite complex coordinates, conjugation and finite sums. The source defines the partial trace in Equation One Point Seven and states the answer in Theorem One.",
+        "domains": "The ket belongs to the fourth tensor power of a complex two-dimensional space. Each reduced matrix acts on a four-dimensional two-qubit space.",
+        "evidence": {
+          "audit_sha256": "9c05e6bb49ae290d8c7d4aaa06a15eacec879ee438ba9cf488a98bae959fb4a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09b9b560dbc2009ca9a703a93637bf1f86afa987a0ce85796443ddaac73ea0ca"
+        },
+        "nonvacuity": "Unit kets exist. The paper gives a pure state with four maximally mixed pair reductions on page two.",
+        "preparer": "site-publication-bd4f5ec3bea836645d250a5ab2c98d5640a39a5f",
+        "reviewer": "site-review-oGQumOuL8UdsI1kBT60Iu_o6RfbkH82w8fKCjiRIph0",
+        "source_sha256": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75",
+        "target_digest": "d2989cd2a61efc34f9ee851baee4f3160a615f60f0c9086f2e25669df6e2787f"
+      },
       "source": {
         "authors": [
           "A. Higuchi",
@@ -35,7 +59,7 @@
         "revision": "bd4f5ec3bea836645d250a5ab2c98d5640a39a5f",
         "sha256": "f56576d541615f36128171d9326600b463c360a6c3471e72209b1f92067dbd75"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2989cd2a61efc34f9ee851baee4f3160a615f60f0c9086f2e25669df6e2787f"
     }
   }
