@@ -7,15 +7,16 @@ open D5.S3.Quantum.Entanglement.HiguchiSudbery
 open D5.S3.Quantum.Information.PartialTraceMutualInformation
 open D5.S3.Quantum.PureState.PureStateHandshake
 
-open private purity_ge_one totalPurity_trace
+open private normPair_star purity_ge_one totalPurity_trace
   from D5.S3.Quantum.Entanglement.HiguchiSudbery.HS4Assembly
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
-  rintro ⟨z, hUnit, hMixed⟩
+  intro targetCutIndex hExists
+  rcases hExists with ⟨z, hUnit, hMixed⟩
   let mixed : Matrix (Fin 4) (Fin 4) ℂ := Matrix.diagonal (fun _ => (1 : ℂ) / 4)
   have hCut (cut : Fin 3) : cutMatrix z cut = mixed := by
-    ext r s
+    ext r s : 1
     have hEntry :
         (∑ b : Fin 4, z (cutIndex cut r b) * star (z (cutIndex cut s b))) =
           if r = s then (1 : ℂ) / 4 else 0 :=
@@ -28,7 +29,10 @@ theorem wishpool_solution : wishpool_target_prop := by
     change (∑ _ : Fin 4, ((1 : ℂ) / 4) ^ 2).re = _
     norm_num [Fin.sum_univ_succ, pow_two, Complex.add_re, Complex.mul_re,
       Complex.div_re, Complex.div_im, Complex.normSq_apply]
+  have hNormPair := congrArg Complex.re (normPair_star z)
+  simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.mul_conj,
+    ← Complex.ofReal_sum, Complex.ofReal_re, hUnit] at hNormPair
   have hPurity : 1 ≤ ∑ cut : Fin 3, ((cutMatrix z cut) ^ 2).trace.re := by
-    simpa only [totalPurity_trace] using purity_ge_one z hUnit
+    simpa only [totalPurity_trace] using purity_ge_one z hNormPair.symm
   simp only [hCut, hTrace] at hPurity
   norm_num [Fin.sum_univ_succ] at hPurity
